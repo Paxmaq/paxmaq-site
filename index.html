@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PAXMAQ Projetos Mecânicos</title>
+<meta name="description" content="PAXMAQ Engenharia: projeto mecânico, simulação por elementos finitos e detalhamento para fabricação de estruturas, equipamentos de movimentação e dispositivos industriais. Fortaleza, CE.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  sóbrio, técnico, de oficina: empresa de engenharia falando com cliente industrial
+   IDEA   a folha de desenho técnico: moldura com zonas, carimbo/legenda, régua, revisão
+   PICTURE fotos reais do que foi fabricado, montadas como prancha com legenda técnica
+   COLOUR identidade PAXMAQ: índigo #2E3192 (dominante), ciano #00ADEF (destaque), azul #004AAD (apoio), papel branco
+   TYPE   Barlow Condensed (letreiro técnico tipo DIN) + Barlow
+   LAYOUT 1ª tela: título e carimbo à esquerda acima, prancha de fotos larga abaixo; celular empilha */
+:root{color-scheme:light dark;
+--navy:#2E3192;--cyan:#00ADEF;--blue:#004AAD;
+--bg:light-dark(#ffffff,#0f1124);
+--ink:light-dark(#15173a,#e9ecf7);
+--soft:light-dark(#4a4f6e,#aab0cc);
+--line:light-dark(#c8cde3,#2e3356);
+--panel:light-dark(#eef4fb,#171a33);
+--pri:light-dark(#2E3192,#00ADEF);
+--pri-ink:light-dark(#ffffff,#0f1124);
+--ylw:var(--cyan);
+--ylw-ink:#0f1124;
+--steel:light-dark(#004AAD,#5fc6f2)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Barlow,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.2vw,58px)}
+h2{font-size:clamp(30px,3.6vw,44px)}
+h3{font-size:24px;font-weight:600}
+p{margin:0 0 12px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.ruler{height:12px;background:repeating-linear-gradient(90deg,var(--cyan) 0 1px,transparent 1px 12px),repeating-linear-gradient(90deg,var(--navy) 0 2px,transparent 2px 60px);background-size:auto 6px,auto 12px;background-repeat:repeat-x;opacity:.55}
+header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.brand .lg{height:54px;width:auto;flex:none;border-radius:6px}
+:root[data-theme=dark] .brand .lg{background:#fff;padding:3px 6px}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .brand .lg{background:#fff;padding:3px 6px}}
+.brand b{font:700 20px/1.05 "Barlow Condensed",sans-serif;color:var(--navy)}
+:root[data-theme=dark] .brand b{color:var(--cyan)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .brand b{color:var(--cyan)}}
+.brand span{font-size:13px;color:var(--soft);line-height:1.2}
+.nav nav{display:flex;gap:18px;flex-wrap:wrap}
+.nav nav a{text-decoration:none;font-weight:500;padding:10px 0;border-bottom:2px solid transparent}
+.nav nav a:hover,.nav nav a:focus-visible{border-color:var(--ylw);outline:none}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:4px;font-weight:600;text-decoration:none;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;font-size:16px}
+.btn.y{background:var(--pri);border-color:var(--pri);color:var(--pri-ink)}
+.btn:hover{filter:brightness(.95)}
+.btn:focus-visible{outline:3px solid var(--steel);outline-offset:2px}
+.hero{padding-bottom:0}
+.hero .head{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.hero p.lead{font-size:19px;color:var(--soft);max-width:58ch;margin-top:16px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.stamp{border:2px solid var(--navy);border-top:6px solid var(--navy);display:grid;grid-template-columns:auto 1fr;font-size:14px}
+.stamp div{padding:7px 10px;border-bottom:1px solid var(--ink)}
+.stamp div:nth-child(odd){border-right:1px solid var(--ink);color:var(--soft);white-space:nowrap}
+.stamp div:nth-last-child(-n+2){border-bottom:0}
+.stamp .big{font:700 22px/1.1 "Barlow Condensed",sans-serif;color:var(--ink)}
+.plate{margin-top:clamp(24px,3vw,40px);display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:auto auto;gap:6px;border:2px solid var(--navy);padding:6px;background:var(--bg)}
+.plate figure{margin:0;position:relative;overflow:hidden;background:var(--panel)}
+.plate figure:first-child{grid-row:span 2}
+.plate img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+.plate figure:first-child img{aspect-ratio:auto}
+.plate figcaption{position:absolute;left:0;bottom:0;background:var(--navy);color:#fff;border-top:3px solid var(--cyan);font:600 14px/1.2 Barlow,sans-serif;padding:5px 9px}
+.zones{display:flex;justify-content:space-between;font:600 13px "Barlow Condensed",sans-serif;color:var(--soft);padding:4px 8px 0}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;align-items:end;margin-bottom:28px}
+.sec-head p{color:var(--soft);margin:0}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:3px solid var(--navy)}
+.svc article{padding:22px 22px 18px 0;border-bottom:1px solid var(--line)}
+.svc article:not(:nth-child(3n+1)){padding-left:22px;border-left:1px solid var(--line)}
+.svc svg{width:40px;height:40px;margin-bottom:10px;color:var(--cyan)}
+.svc p{color:var(--soft);margin:6px 0 0}
+.yband{background:var(--navy);color:#fff}
+.route{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative;margin-top:8px}
+.route:before{content:"";position:absolute;left:0;right:0;top:21px;height:3px;background:var(--cyan)}
+.route div{position:relative;padding-right:18px}
+.route i{display:grid;place-items:center;width:44px;height:44px;border:3px solid #fff;background:var(--cyan);color:#0f1124;border-radius:50%;font:700 20px "Barlow Condensed",sans-serif;font-style:normal;margin-bottom:12px}
+.route b{display:block;font:700 22px/1.1 "Barlow Condensed",sans-serif;margin-bottom:4px}
+.route p{font-size:15.5px;margin:0;color:#dfe3f5}
+.yband h2{margin-bottom:24px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.filters button{min-height:44px;padding:0 16px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;font:500 15px Barlow,sans-serif;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
+.filters button:focus-visible{outline:3px solid var(--ylw);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{all:unset;box-sizing:border-box;display:flex;flex-direction:column;cursor:pointer;border:1px solid var(--line);background:var(--bg);transition:border-color .15s}
+.card:hover,.card:focus-visible{border-color:var(--ink)}
+.card:focus-visible{outline:3px solid var(--ylw);outline-offset:2px}
+.card .ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--panel)}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.card:hover .ph img{transform:scale(1.03)}
+.card .ph img+img{position:absolute;inset:0;opacity:0;transition:opacity .3s}
+.card .badge{position:absolute;left:0;top:0;z-index:1;background:var(--navy);color:#fff;font:600 13px Barlow,sans-serif;padding:4px 8px}
+.stages{display:flex;gap:4px;flex-wrap:wrap}
+.stages span{font-size:13px;padding:2px 8px;border-radius:3px;background:var(--panel);color:var(--steel);font-weight:600}
+.card:hover .ph img+img{opacity:1}
+.card .tx{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .cat{font-size:14px;color:var(--steel);font-weight:500}
+.card .tx p{color:var(--soft);font-size:15.5px;margin:0}
+.card .more{margin-top:auto;padding-top:8px;font-weight:600;font-size:15px;text-decoration:underline;text-decoration-color:var(--ylw);text-decoration-thickness:3px;text-underline-offset:4px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tags span{font-size:13px;padding:2px 8px;border:1px solid var(--line);border-radius:3px;color:var(--soft)}
+.ov{position:fixed;inset:0;z-index:50;background:rgb(10 12 14 / .72);display:none;align-items:flex-start;justify-content:center;padding:4vh 16px;overflow-y:auto}
+.ov.open{display:flex}
+.dlg{background:var(--bg);color:var(--ink);width:min(1040px,100%);border:2px solid var(--navy);border-top:6px solid var(--cyan);position:relative}
+.dlg .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:var(--panel)}
+.dlg .gal img{flex:0 0 100%;width:100%;aspect-ratio:4/3;object-fit:contain;scroll-snap-align:start;max-height:62vh}
+.dlg .gnav{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);gap:12px}
+.dlg .gnav small{color:var(--soft);font-size:14px;text-align:center}
+.dlg .gnav small b{color:var(--steel)}
+.dlg .body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;padding:24px}
+.dlg h3{font-size:32px;margin-bottom:8px}
+.dlg h4{font:600 19px "Barlow Condensed",sans-serif;margin:16px 0 6px;color:var(--steel)}
+.dlg ul{margin:0;padding-left:20px}
+.dlg li{margin-bottom:4px}
+.x{position:absolute;right:8px;top:8px;z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:var(--navy);color:#fff;font:700 22px/1 Barlow,sans-serif;cursor:pointer}
+.exp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px);align-items:start}
+.exp-ph{margin:0;position:sticky;top:96px}
+.exp-ph img{border:2px solid var(--navy);aspect-ratio:4/3;object-fit:cover;width:100%}
+.exp-ph figcaption{background:var(--navy);color:#fff;font-size:14px;padding:6px 10px;border-top:3px solid var(--cyan)}
+.cred{margin-top:16px;display:grid;gap:10px}
+.cred div{background:var(--bg);border-left:4px solid var(--cyan);padding:8px 12px;font-size:15px}
+.cred b{display:block;font:600 14px Barlow,sans-serif;color:var(--steel)}
+.exp-lead{font-size:18px;color:var(--soft);margin:14px 0 16px}
+.pillars{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.pillars span{background:var(--navy);color:#fff;font-weight:600;font-size:14px;padding:6px 12px;border-radius:3px}
+.tl{list-style:none;margin:0;padding:0 0 0 26px;border-left:3px solid var(--navy)}
+.tl>li{position:relative;padding-bottom:26px}
+.tl>li:last-child{padding-bottom:4px}
+.tl>li:before{content:"";position:absolute;left:-35px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--cyan);border:3px solid var(--bg);box-shadow:0 0 0 2px var(--navy)}
+.tl-h{display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;align-items:baseline}
+.tl-h h3{font-size:24px}
+.tl time{white-space:nowrap;font-weight:600;color:var(--steel);font-size:15px}
+.tl .role{margin:2px 0 8px;font-weight:600}
+.tl ul{margin:0;padding-left:18px;color:var(--soft)}
+.tl ul li{margin-bottom:5px}
+.field{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.field figure{margin:0;position:relative;overflow:hidden;border-radius:4px;background:var(--bg)}
+.field img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.field figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 8px 6px;font-size:13px;line-height:1.25;color:#fff;background:linear-gradient(transparent,rgb(15 17 36 / .85))}
+@media(max-width:720px){.exp-ph{position:static}}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.tools span{font-weight:600;font-size:14px;background:var(--panel);padding:6px 10px;border-left:3px solid var(--ylw)}
+.contact{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center;border:2px solid var(--navy);border-left:8px solid var(--cyan);padding:clamp(20px,4vw,44px)}
+.contact dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin:0}
+.contact dt{color:var(--soft)}
+.contact dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.contact .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.svc article:not(:nth-child(3n+1)){padding-left:0;border-left:0}.svc article:nth-child(even){padding-left:22px;border-left:1px solid var(--line)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.route{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:24px}.route:before{display:none}}
+@media(max-width:720px){.hero .head,.sec-head,.exp,.contact,.dlg .body{grid-template-columns:minmax(0,1fr)}.plate{grid-template-columns:1fr 1fr}.plate figure:first-child{grid-column:span 2;grid-row:auto}.plate figure:first-child img{aspect-ratio:4/3}.nav nav{display:none}}
+@media(max-width:600px){.svc,.grid{grid-template-columns:minmax(0,1fr)}.svc article:nth-child(even){padding-left:0;border-left:0}.route{grid-template-columns:minmax(0,1fr)}.brand span{display:none}.dlg h3{font-size:26px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card .ph img{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="nav">
+<a class="brand" href="#inicio" aria-label="PAXMAQ, início">
+<img class="lg" src="img/logo.png" alt="Logo PAXMAQ">
+<div><b>Engenharia e Serviços</b><br><span>Projetos mecânicos</span></div>
+</a>
+<nav aria-label="Seções">
+<a href="#servicos">Serviços</a><a href="#projetos">Projetos</a><a href="#metodo">Como trabalho</a><a href="#experiencia">Experiência</a><a href="#contato">Contato</a>
+</nav>
+<a class="btn y" href="https://wa.me/5585991145373">WhatsApp</a>
+</div>
+<div class="ruler" aria-hidden="true"></div>
+</header>
+
+<main>
+<section class="band hero" id="inicio">
+<div class="wrap">
+<div class="head">
+<div>
+<h1 style="color:var(--pri)">Projeto mecânico, simulação e detalhamento para fabricação</h1>
+<p class="lead">Estruturas metálicas, equipamentos de movimentação de carga e dispositivos industriais, projetados a partir da necessidade do cliente e acompanhados até a montagem.</p>
+<div class="cta"><a class="btn y" href="#projetos">Ver projetos</a><a class="btn" href="#contato">Solicitar orçamento</a></div>
+</div>
+<div class="stamp" aria-label="Dados da empresa">
+<div>Empresa</div><div class="big">PAXMAQ Engenharia e Serviços</div>
+<div>Responsável</div><div>Eng. Mecânico Patrício César Alencar, CREA/CE</div>
+<div>Ferramentas</div><div>SolidWorks, Autodesk Inventor, Simulation (MEF)</div>
+<div>Atendimento</div><div>Fortaleza, Ceará e região</div>
+</div>
+</div>
+<div class="plate">
+<figure><img src="img/ponte9.jpg" alt="Viga da ponte rolante de 15 t sendo içada para montagem no galpão"><figcaption>Ponte rolante 15 t em montagem</figcaption></figure>
+<figure><img src="img/portico18.jpg" alt="Pórtico rolante móvel amarelo com talha em uso no galpão"><figcaption>Pórtico móvel em uso</figcaption></figure>
+<figure><img src="img/berco5.jpg" alt="Bobina de aço apoiada no berço metálico no canteiro"><figcaption>Berço para bobinas</figcaption></figure>
+<figure><img src="img/mesa6.jpg" alt="Mesa de elevação hidráulica pantográfica em teste"><figcaption>Mesa hidráulica em teste</figcaption></figure>
+<figure><img src="img/cacamba3.jpg" alt="Modelo 3D da caçamba basculante acoplada à empilhadeira"><figcaption>Caçamba para empilhadeira</figcaption></figure>
+</div>
+<div class="zones" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+</div>
+</section>
+
+<section class="band" id="servicos">
+<div class="wrap">
+<div class="sec-head"><h2>Serviços</h2><p>Atendo indústrias, metalúrgicas, construtoras e oficinas que precisam transformar uma necessidade de produção em um equipamento seguro e fabricável.</p></div>
+<div class="svc">
+<article><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 30l12-20 12 8 8-12"/><path d="M4 36h32"/><circle cx="16" cy="10" r="2.5"/><circle cx="28" cy="18" r="2.5"/></svg><h3>Projeto mecânico</h3><p>Concepção e modelagem 3D de estruturas, máquinas, dispositivos e adaptações, pensadas para o processo de fabricação disponível.</p></article>
+<article><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="6" width="32" height="26"/><path d="M4 14h32M12 6v26"/><path d="M18 20h12M18 26h8"/></svg><h3>Desenho e detalhamento</h3><p>Desenhos de fabricação, montagem e lista de materiais, prontos para corte, dobra, solda e compra.</p></article>
+<article><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 30h32"/><path d="M8 30c4-14 8-20 12-20s8 6 12 20"/><path d="M20 4v6M17 7l3 3 3-3"/></svg><h3>Simulação estrutural</h3><p>Análise por elementos finitos (MEF) e estudo de movimento para verificar tensões, deformações e o funcionamento de mecanismos.</p></article>
+<article><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 4h16l6 6v26H10z"/><path d="M26 4v6h6M15 18h12M15 24h12M15 30h7"/></svg><h3>Laudos e relatórios</h3><p>Laudos técnicos, memoriais de cálculo e relatórios com Anotação de Responsabilidade Técnica (ART).</p></article>
+<article><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="32" height="32"/><rect x="8" y="8" width="10" height="8"/><rect x="22" y="8" width="10" height="14"/><rect x="8" y="20" width="10" height="12"/><path d="M22 28h10"/></svg><h3>Estudos de layout</h3><p>Arranjo de máquinas, fluxo de materiais e posicionamento de equipamentos em galpões e linhas de produção.</p></article>
+<article><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 34V14l14-8 14 8v20"/><path d="M14 34V22h12v12"/><path d="M20 14v4"/></svg><h3>Acompanhamento</h3><p>Suporte à fabricação e à montagem em campo, com ajustes de projeto quando a obra exige.</p></article>
+</div>
+</div>
+</section>
+
+<section class="band yband" id="metodo">
+<div class="wrap">
+<h2>Como trabalho</h2>
+<div class="route">
+<div><i>A</i><b>Requisitos</b><p>Visita ou conversa técnica: carga, espaço, uso, material disponível e restrições do cliente.</p></div>
+<div><i>B</i><b>Conceito 3D</b><p>Modelo tridimensional para aprovação, com alternativas quando há mais de um caminho.</p></div>
+<div><i>C</i><b>Validação</b><p>Simulação estrutural ou de movimento e verificação dos pontos críticos.</p></div>
+<div><i>D</i><b>Detalhamento</b><p>Desenhos de fabricação, lista de materiais e documentação técnica.</p></div>
+<div><i>E</i><b>Fabricação e montagem</b><p>Acompanhamento até o equipamento entrar em operação.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="projetos">
+<div class="wrap">
+<div class="sec-head"><h2>Projetos realizados</h2><p>Projetos desenvolvidos para clientes, a maioria já fabricada e em operação. Cada projeto abre com o modelo 3D, depois a simulação (quando houve) e as fotos de fabricação, montagem e uso.</p></div>
+<div class="filters" role="group" aria-label="Filtrar projetos" id="filters"></div>
+<div class="grid" id="grid"></div>
+</div>
+</section>
+
+<section class="band" id="experiencia" style="background:var(--panel)">
+<div class="wrap exp">
+<figure class="exp-ph">
+<img src="img/tbm1.jpg" alt="Patrício César Alencar em frente à cabeça de corte de uma tuneladora TBM">
+<figcaption>Retrofit das tuneladoras (TBM) da Linha Leste do metrô de Fortaleza</figcaption>
+<div class="cred">
+<div><b>Formação</b>Engenharia Mecânica, Unifor (2022), com mérito acadêmico</div>
+<div><b>Especialização</b>MBA em Gerenciamento de Projetos, FGV (em curso)</div>
+<div><b>Registro</b>Engenheiro mecânico, CREA-CE</div>
+</div>
+</figure>
+<div>
+<h2>Experiência profissional</h2>
+<p class="exp-lead">Desde 2021 em projeto mecânico industrial: levantamentos as built, detalhamento para fabricação, validação por simulação e coordenação das equipes que fabricam e montam.</p>
+<div class="pillars"><span>Projeto e detalhamento</span><span>Levantamento as built</span><span>Gestão de equipes</span><span>Validação por MEF</span></div>
+<ol class="tl">
+<li><div class="tl-h"><h3>Carropel Implementos Rodoviários</h3><time>01/2025 – 09/2026</time></div><p class="role">Engenheiro de produto, líder da engenharia de projetos</p>
+<ul><li>Liderança da equipe de projetos, com distribuição de atividades por complexidade, prazo e criticidade.</li>
+<li>Formação de desenhistas em CAD 3D, com padrões, revisões e critérios de liberação de desenho.</li>
+<li>Implantação da documentação 3D em empresa sem acervo: modelos, desenhos, templates e estrutura de produto (BOM) integrada a PCP, compras e produção.</li>
+<li>Validação de implementos por MEF para dimensionamento, reforços, espessuras e uso de aços de alta resistência; condução de FMEA com equipe multidisciplinar.</li></ul>
+<div class="field" aria-label="Fotos de campo na Carropel">
+<figure><img src="img/campo1.jpg" alt="Patrício na cabine de um caminhão-pipa com canhão monitor durante teste" loading="lazy"><figcaption>Teste de caminhão-pipa</figcaption></figure>
+<figure><img src="img/campo2.jpg" alt="Patrício e técnico da equipe verificando a válvula do tanque" loading="lazy"><figcaption>Inspeção com a equipe</figcaption></figure>
+<figure><img src="img/campo3.jpg" alt="Patrício ajustando a bomba e a tubulação do conjunto hidráulico de um tanque" loading="lazy"><figcaption>Ajuste do conjunto hidráulico</figcaption></figure>
+</div></li>
+<li><div class="tl-h"><h3>Impactus Engenharia de Túneis</h3><time>03/2024 – 01/2025</time></div><p class="role">Engenheiro mecânico projetista e coordenador de TBM</p>
+<ul><li>Levantamento as built e detalhamento em SolidWorks de peças, estruturas e componentes das tuneladoras da Linha Leste do metrô de Fortaleza.</li>
+<li>Projetos de modificação nos templates do fabricante original, aprovados para fabricação.</li>
+<li>Coordenação das equipes mecânica e hidráulica no retrofit e na recuperação total das máquinas, com listas de materiais, prazos e relatórios mensais de medição.</li>
+<li>Especificação de peças, motores e bombas e cadastro no ERP para compras.</li></ul>
+<div class="field" aria-label="Fotos de campo na Impactus">
+<figure><img src="img/tbm_tunel.jpg" alt="Túnel da Linha Leste com o sistema de backup da tuneladora sobre trilhos" loading="lazy"><figcaption>Túnel e backup da TBM</figcaption></figure>
+<figure><img src="img/tbm_interno.jpg" alt="Manutenção de componente hidráulico no interior da tuneladora" loading="lazy"><figcaption>Manutenção dentro da TBM</figcaption></figure>
+<figure><img src="img/tbm_equipe.jpg" alt="Equipe analisando o esquema hidráulico sobre a unidade hidráulica" loading="lazy"><figcaption>Esquema hidráulico com a equipe</figcaption></figure>
+</div></li>
+<li><div class="tl-h"><h3>Tuttiloc Locações de Equipamentos</h3><time>08/2023 – 03/2024</time></div><p class="role">Engenheiro mecânico</p>
+<ul><li>Projeto em SolidWorks de mecanismos, bancadas e dispositivos para a operação.</li>
+<li>Estudo de layout para a ampliação do galpão e visitas técnicas a canteiros com relatórios de uso dos equipamentos.</li>
+<li>Indicadores e dashboards em Power BI para todos os setores.</li></ul>
+<div class="field" aria-label="Fotos de campo na Tuttiloc">
+<figure><img src="img/tutti_oficina.jpg" alt="Patrício inspecionando um compactador na oficina, com o pórtico rolante ao fundo" loading="lazy"><figcaption>Inspeção de equipamento na oficina</figcaption></figure>
+<figure><img src="img/tutti_obra.jpg" alt="Patrício de capacete sob a estrutura metálica de cobertura de um galpão" loading="lazy"><figcaption>Acompanhamento de obra</figcaption></figure>
+<figure><img src="img/tutti_canteiro.jpg" alt="Visita técnica a canteiro de obra com equipamentos locados" loading="lazy"><figcaption>Visita técnica a canteiro</figcaption></figure>
+</div></li>
+<li><div class="tl-h"><h3>A&amp;C Consultoria Empresarial</h3><time>08/2022 – 08/2023</time></div><p class="role">Analista de projetos e processos</p>
+<ul><li>Projeto de melhorias em máquinas e de novos produtos em SolidWorks.</li>
+<li>Layouts de ampliação e reforma em AutoCAD, mapeamento de processos e normas internas para os clientes.</li></ul></li>
+<li><div class="tl-h"><h3>Projeart Estruturas Metálicas</h3><time>03/2021 – 04/2022</time></div><p class="role">Estágio em engenharia de manutenção e manufatura</p>
+<ul><li>Atualização dos desenhos das pontes rolantes fabricadas pela empresa, para padronizar novas unidades.</li>
+<li>Projeto de matrizes de corte com mestre ferramenteiro e layout da ampliação da fábrica.</li></ul></li>
+</ol>
+<div class="tools"><span>SolidWorks</span><span>Autodesk Inventor</span><span>SolidWorks Simulation e Ansys</span><span>AutoCAD</span><span>Power BI</span><span>PMBOK</span></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="contato">
+<div class="wrap contact">
+<div>
+<h2>Tem um equipamento para projetar?</h2>
+<p style="margin-top:14px;color:var(--soft)">Mande uma foto, um esboço ou a descrição do problema. Respondo com as perguntas técnicas necessárias e uma proposta de escopo e prazo.</p>
+<div class="cta"><a class="btn y" href="https://wa.me/5585991145373">Conversar no WhatsApp</a><a class="btn" href="mailto:patricio.cesar.alencar@gmail.com">Enviar e-mail</a></div>
+</div>
+<dl>
+<dt>WhatsApp</dt><dd>(85) 99114-5373</dd>
+<dt>E-mail</dt><dd>patricio.cesar.alencar@gmail.com</dd>
+<dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/patr%C3%ADcioalencarengmecanico/">Patrício Alencar</a></dd>
+<dt>Local</dt><dd>Fortaleza, Ceará</dd>
+</dl>
+</div>
+</section>
+</main>
+
+<footer class="band" style="padding-block:22px">
+<div class="wrap"><span>© 2026 PAXMAQ Engenharia e Serviços LTDA</span><span>Projetos mecânicos · Fortaleza, CE</span></div>
+</footer>
+
+<div class="ov" id="ov" aria-hidden="true">
+<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT">
+<button class="x" id="x" aria-label="Fechar">×</button>
+<div class="gal" id="gal"></div>
+<div class="gnav"><button class="btn" id="prev" aria-label="Imagem anterior">‹</button><small id="cap"></small><button class="btn" id="next" aria-label="Próxima imagem">›</button></div>
+<div class="body" id="dbody"></div>
+</div>
+</div>
+
+<script>
+{
+const P=[
+{id:"estrmov",cat:"Içamento e movimentação",t:"Estrutura de movimentação para arqueador",s:"Pórticos com treliça transversal móvel que sustentam um arqueador elétrico e tiram o peso da máquina do operador.",tags:["Desenho","Cálculo estrutural"],
+img:[["em_3d","Modelo 3D","Pórticos contraventados, vigas longitudinais e treliça transversal sobre troles"],["em_operador","Modelo 3D","Arqueador suspenso pelo balancim, na altura de trabalho do operador"],["em_trole","Modelo 3D","Treliça apoiada sobre o trole que corre na viga longitudinal"],["em_trelica","Modelo 3D","Treliça transversal leve em perfis formados a frio e trole central do balancim"]],
+req:["Tirar do operador o peso do arqueador elétrico durante o trabalho.","Cobrir toda a área de trabalho, com movimento nos dois sentidos.","Usar apenas perfis comerciais.","Troles laterais de catálogo, concentrando o investimento no sistema transversal."],
+sol:"Dois pórticos com contraventamento em X sustentam vigas longitudinais onde correm troles de catálogo. Sobre eles se apoia uma treliça transversal leve, no conceito de trilho treliçado, com banzo tubular e trilho em perfil Ue, onde corre um trole próprio que sustenta o balancim e o arqueador. A altura da treliça foi definida por estudo de flecha e de flambagem lateral do banzo.",
+etapas:["Estudo de conceito","Modelo 3D e detalhamento","Cálculo estrutural"],nota:"Projeto recente, em fase de detalhamento."},
+{id:"guardrail",cat:"Estruturas",t:"Guard rail de proteção contra impacto",s:"Barreira metálica modular para proteger áreas de armazenagem do impacto dos garfos de paleteiras elétricas.",tags:["Desenho","Simulação MEF","Laudo"],
+img:[["gr_3d","Modelo 3D","Módulo com colunas, travessas e sapatas chumbadas ao piso"],["gr_berco","Modelo 3D","Travessas apoiadas em berços de chapa e chapas de reforço na altura dos garfos"],["gr_base","Modelo 3D","Sapata nervurada e travessa de piso independente das colunas"],["gr_fea1","Simulação","Tensões de von Mises com a carga dos garfos nas travessas (MEF)"],["gr_fea2","Simulação","Detalhe da região de impacto na travessa e na base da coluna (MEF)"]],
+req:["Resistir ao impacto dos garfos de uma paleteira elétrica carregada.","Estrutura inteiramente metálica, com travessas superiores e inferiores e proteção específica para os garfos.","A travessa de piso não pode transmitir o impacto às colunas.","Peças que encaixem sem remover a pintura na montagem.","Curvas de 90° sem travessas intercaladas."],
+sol:"Colunas e travessas em tubo de aço, com as travessas apoiadas em berços de chapa e parafusadas. Chapas de reforço protegem as travessas na altura dos garfos, as colunas têm sapatas nervuradas chumbadas ao piso e a travessa de piso trabalha independente das colunas. A estrutura foi verificada por elementos finitos e por cálculo de absorção de energia do impacto.",
+etapas:["Modelo 3D e detalhamento","Simulação MEF","Cálculo de energia de impacto","Laudo técnico"],nota:"Projeto recente, em fase final de detalhamento e laudo."},
+{id:"ponte",cat:"Içamento e movimentação",t:"Ponte rolante dupla viga 15 t",s:"Ponte para movimentação de aço em galpão que já operava com pontes de 3 t.",tags:["Desenho","Reforço estrutural","Montagem"],
+img:[["ponte0","Modelo 3D","Vigas principais e cabeceiras"],["ponte6","Fabricação","Viga caixão com furação das emendas"],["ponte9","Montagem","Viga principal sendo içada no galpão"]],
+req:["Elevar e movimentar cargas de até 15 t.","Ser instalada em galpão com pontes de 3 t já em operação.","Reforçar pilares e vigas de rolamento existentes."],
+sol:"Ponte de dupla viga com vigas caixão em chapa soldada e cabeceiras aparafusadas. O projeto incluiu o reforço dos pilares e das vigas de rolamento do galpão para receber a nova carga.",
+etapas:["Desenho mecânico","Reforço dos pilares","Fabricação","Montagem"]},
+{id:"portico",cat:"Içamento e movimentação",t:"Pórtico rolante móvel",s:"Pórtico desmontável sobre rodízios para içar betoneiras autocarregáveis de 1,5 t.",tags:["Desenho","Simulação MEF","Reaproveitamento"],
+img:[["portico0","Modelo 3D","Pórtico com cavaletes em A e rodízios"],["portico5","Simulação","Tensões axiais e de flexão na estrutura (MEF)"],["portico14","Montagem","Montagem do pórtico no galpão"],["portico18","Em uso","Pórtico em operação com talha de corrente"]],
+req:["Içar betoneiras autocarregáveis de 1,5 t dentro do galpão.","Usar perfis tubulares e vigas que sobraram de uma obra do cliente.","Ter rodízios para movimentar a carga livremente.","Ser desmontável."],
+sol:"Cavaletes em A com travessas e viga superior apoiada em placas aparafusadas, permitindo desmontagem. O dimensionamento aproveitou o material disponível do cliente.",
+etapas:["Desenho mecânico","Simulação de esforços","Fabricação","Montagem","Em uso"]},
+{id:"berco",cat:"Estruturas",t:"Berço para bobinas de aço",s:"Estrutura para armazenar e transportar bobinas de aço galvanizado em canteiros de obra.",tags:["Desenho","Simulação MEF"],
+img:[["berco0","Modelo 3D","Berço montado com a bobina"],["berco3","Simulação","Tensões de von Mises nas chapas (MEF)"],["berco5","Em uso","Bobina apoiada no berço no canteiro"]],
+req:["Ser desmontável e não usar parafusos.","Poder ser amarrado à bobina para içamento e transporte em caminhão.","Suportar o peso da bobina sem deformar nem afundar o piso."],
+sol:"Chapas encaixadas com rasgos, sem fixadores, formando duas bases com abas inclinadas. A área de apoio distribui a carga no solo.",
+etapas:["Desenho mecânico","Simulação de esforços","Em uso"]},
+{id:"cavalete",cat:"Dispositivos e ferramental",t:"Cavalete móvel para solda de treliças",s:"Cavaletes sobre trilho que reduzem o uso da ponte rolante na fabricação de treliças.",tags:["Desenho","Simulação MEF"],
+img:[["cavalete1","Modelo 3D","Cavaletes com a treliça posicionada"],["cavalete2","Simulação","Deformação sob o peso da treliça (MEF)"],["cavalete3","Em uso","Treliça sendo fabricada sobre os cavaletes"]],
+req:["Movimentar-se sobre trilho no piso do galpão.","Não deformar com o peso das peças durante a solda."],
+sol:"Cavaletes com rodas sobre trilho, substituindo gabaritos fixos. A treliça passa de uma etapa à outra sem precisar de içamento.",
+etapas:["Desenho mecânico","Simulação de esforços","Em uso"]},
+{id:"matriz",cat:"Dispositivos e ferramental",t:"Matriz de corte e puncionamento",s:"Ferramenta de prensa que corta e fura suportes de esticadores em uma operação.",tags:["Desenho","Ferramentaria"],
+img:[["matriz0","Modelo 3D","Matriz de corte e punção montada"],["matriz6","Em uso","Suportes de esticador produzidos pela matriz"]],
+req:["Cortar a chapa no contorno do suporte especificado.","Fazer a furação por punção.","Duas versões: padrão e reforçada."],
+sol:"Matriz com placa porta-punções, guias e matriz inferior com o contorno da peça. A versão reforçada aumentou a robustez para a produção contínua.",
+etapas:["Desenho mecânico","Fabricação","Matriz em uso"]},
+{id:"cacamba",cat:"Içamento e movimentação",t:"Caçamba basculante para empilhadeira",s:"Caçamba para descarte de sobras de produção, acoplada aos garfos da empilhadeira.",tags:["Desenho","Estudo de movimento"],
+img:[["cacamba3","Modelo 3D","Caçamba acoplada à empilhadeira"],["cacamba2","Modelo 3D","Caçamba com o mecanismo basculante"]],
+req:["Encaixar nos garfos da empilhadeira.","Ser toda em estrutura de aço.","Ter mecanismo basculante para despejo."],
+sol:"Caçamba articulada em base com bolsas para os garfos. O basculamento foi verificado em estudo de movimento no modelo 3D.",
+etapas:["Desenho mecânico","Simulação de movimento"],nota:"Fotos de fabricação não divulgadas por confidencialidade do cliente."},
+{id:"basculante",cat:"Implementos rodoviários",t:"Caçamba basculante para caminhão",s:"Caçamba de fundo curvo com laterais dobradas, inspirada em modelos norte-americanos e europeus.",tags:["Desenho","Simulação MEF"],
+img:[["basc0","Modelo 3D","Caçamba com cilindro de basculamento e chassi auxiliar"],["basc1","Modelo 3D","Caçamba montada sobre o caminhão"],["basc2","Modelo 3D","Posição de basculamento"],["basc3","Modelo 3D","Fundo curvo e laterais dobradas"],["basc_fea1","Simulação","Tensões de von Mises na estrutura e no chassi auxiliar (MEF)"],["basc_fea2","Simulação","Distribuição de tensões no fundo e nas laterais (MEF)"]],
+req:["Design moderno, inspirado nos modelos norte-americanos e europeus.","Dobras de chapa projetadas para reduzir o número de costelas.","Garantir maior resistência mecânica.","Garantir bom escorregamento do material durante o basculamento."],
+sol:"Fundo curvo e laterais com dobras que trabalham como reforço, reduzindo a quantidade de costelas. As tensões na caçamba e no chassi auxiliar foram verificadas por elementos finitos.",
+etapas:["Desenho mecânico","Simulação de tensões"],nota:"Fotos de fabricação não divulgadas por confidencialidade do cliente."},
+{id:"mesa",cat:"Içamento e movimentação",t:"Mesa de elevação hidráulica",s:"Mesa pantográfica para levar peças de aço entre dois níveis do mesmo galpão.",tags:["Desenho","Hidráulica","Testes"],
+img:[["mesa0","Modelo 3D","Mesa pantográfica com cilindros hidráulicos"],["mesa6","Em uso","Mesa em teste no galpão do cliente"]],
+req:["Transportar peças e componentes de aço entre níveis diferentes do galpão."],
+sol:"Mesa tipo tesoura acionada por dois cilindros hidráulicos e unidade hidráulica própria.",
+etapas:["Desenho mecânico","Fabricação","Testes"]},
+{id:"martelos",cat:"Estruturas",t:"Suporte para martelos demolidores",s:"Suporte de piso para guardar martelos de 16 kg e 30 kg.",tags:["Desenho","Reaproveitamento"],
+img:[["martelos0","Modelo 3D","Suporte com os martelos posicionados"],["martelos2","Em uso","Suporte em uso pelo cliente"]],
+req:["Usar perfis metálicos que sobraram de uma obra do cliente.","Ficar estável no chão, sem risco de tombar.","Deixar os martelos em posição de fácil retirada."],
+sol:"Quadro de tubos com pinos-guia para cada martelo, base larga e baixa, substituindo os armários de madeira.",
+etapas:["Desenho mecânico","Em uso"]},
+{id:"bancadas",cat:"Estruturas",t:"Bancadas de manutenção",s:"Bancada de lavagem com cubas, bancada para motores e bancada móvel.",tags:["Desenho","Simulação MEF","Ergonomia"],
+img:[["lavagem0","Modelo 3D","Bancada de lavagem com cubas"],["motores0","Modelo 3D","Bancada para motores"],["movel0","Modelo 3D","Bancada móvel com rodízios"],["bancada_fea","Simulação","Tensões na bancada de motores (MEF)"],["lavagem1","Em uso","Bancada de lavagem em uso"],["motores1","Em uso","Bancada de motores em uso"],["movel2","Em uso","Bancada móvel em uso"]],
+req:["Suportar o peso de peças e motores sem deformar.","Ser ergonômica.","Lavagem: ter cubas para que óleo e água não escorram no galpão.","Motores: espaço para guardar peças embaixo.","Móvel: facilitar o transporte e aliviar o esforço dos mecânicos."],
+sol:"Estruturas em tubos e perfis, em parte reaproveitados de obra, com tampos em chapa. A bancada de motores foi verificada por simulação de esforços.",
+etapas:["Desenho mecânico","Simulação de esforços","Em uso"]}
+];
+const cats=["Todos",...new Set(P.map(p=>p.cat))];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const F=document.getElementById("filters"),G=document.getElementById("grid");
+let cur="Todos";
+const drawF=()=>{F.innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cur}" data-c="${esc(c)}">${esc(c)}</button>`).join("")};
+const stg=p=>[...new Set(p.img.map(i=>i[1]))];
+const drawG=()=>{G.innerHTML=P.filter(p=>cur==="Todos"||p.cat===cur).map(p=>`<button class="card" type="button" data-id="${p.id}"><div class="ph"><span class="badge">${esc(p.img[0][1])}</span><img src="img/${p.img[0][0]}.jpg" alt="${esc(p.img[0][2])}" loading="lazy">${p.img[1]?`<img src="img/${p.img[1][0]}.jpg" alt="" loading="lazy">`:""}</div><div class="tx"><span class="cat">${esc(p.cat)}</span><h3>${esc(p.t)}</h3><p>${esc(p.s)}</p><div class="stages" aria-label="Etapas com imagens">${stg(p).map(t=>`<span>${esc(t)}</span>`).join("")}</div><span class="more">Ver projeto</span></div></button>`).join("")};
+F.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cur=b.dataset.c;drawF();drawG()});
+const ov=document.getElementById("ov"),gal=document.getElementById("gal"),cap=document.getElementById("cap"),body=document.getElementById("dbody");
+let item=null,idx=0,last=null;
+const setCap=()=>{const m=item.img[idx];cap.innerHTML=`<b>${esc(m[1])}</b> ${esc(m[2])} (${idx+1}/${item.img.length})`};
+const go=i=>{if(!item)return;idx=(i+item.img.length)%item.img.length;gal.scrollTo({left:idx*gal.clientWidth,behavior:"smooth"});setCap()};
+const open=id=>{item=P.find(p=>p.id===id);if(!item)return;last=document.activeElement;
+gal.innerHTML=item.img.map(([f,t,a])=>`<img src="img/${f}.jpg" alt="${esc(t+": "+a)}">`).join("");
+body.innerHTML=`<div><span class="cat" style="color:var(--steel)">${esc(item.cat)}</span><h3 id="dlgT">${esc(item.t)}</h3><p>${esc(item.sol)}</p><h4>Etapas executadas</h4><div class="tags">${item.etapas.map(t=>`<span>${esc(t)}</span>`).join("")}</div>${item.nota?`<p style="margin-top:14px;font-size:14px;color:var(--soft)">${esc(item.nota)}</p>`:""}</div><div><h4 style="margin-top:0">Requisitos do cliente</h4><ul>${item.req.map(r=>`<li>${esc(r)}</li>`).join("")}</ul><p style="margin-top:18px"><a class="btn y" href="#contato" id="dlgC">Quero um projeto assim</a></p></div>`;
+ov.classList.add("open");ov.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";gal.scrollLeft=0;idx=0;go(0);document.getElementById("x").focus()};
+const close=()=>{ov.classList.remove("open");ov.setAttribute("aria-hidden","true");document.body.style.overflow="";item=null;if(last)last.focus()};
+G.addEventListener("click",e=>{const c=e.target.closest(".card");if(c)open(c.dataset.id)});
+document.getElementById("x").addEventListener("click",close);
+ov.addEventListener("click",e=>{if(e.target===ov||e.target.id==="dlgC")close()});
+document.getElementById("prev").addEventListener("click",()=>go(idx-1));
+document.getElementById("next").addEventListener("click",()=>go(idx+1));
+gal.addEventListener("scroll",()=>{if(!item)return;const i=Math.round(gal.scrollLeft/gal.clientWidth);if(i!==idx){idx=i;setCap()}},{passive:true});
+document.addEventListener("keydown",e=>{if(!item)return;if(e.key==="Escape")close();if(e.key==="ArrowRight")go(idx+1);if(e.key==="ArrowLeft")go(idx-1)});
+drawF();drawG();
+}
+</script>
+</body>
+</html>
