@@ -164,7 +164,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:720px){.hero .head,.sec-head,.exp,.contact,.dlg .body{grid-template-columns:minmax(0,1fr)}.plate{grid-template-columns:1fr 1fr}.plate figure:first-child{grid-column:span 2;grid-row:auto}.plate figure:first-child img{aspect-ratio:4/3}.nav nav{display:none}}
 @media(max-width:600px){.svc,.grid{grid-template-columns:minmax(0,1fr)}.svc article:nth-child(even){padding-left:0;border-left:0}.route{grid-template-columns:minmax(0,1fr)}.brand span{display:none}.dlg h3{font-size:26px}}
 .clients{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.clients li{display:grid;place-items:center;text-align:center;min-height:96px;padding:14px;border:1.5px solid var(--line);border-top:4px solid var(--navy);background:var(--bg);font:700 22px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;color:var(--pri);letter-spacing:.01em}
+.clients li{display:grid;place-items:center;text-align:center;min-height:96px;padding:14px;border:1.5px solid var(--line);border-top:4px solid var(--navy);background:var(--bg);overflow:hidden;font:700 22px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;color:var(--pri);letter-spacing:.01em}
+.clients img{max-width:100%;max-height:64px;width:auto;height:auto;object-fit:contain}
+.clients li.txt{background:#fff;color:#2E3192}
 @media(max-width:900px){.clients{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.clients{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.clients li{min-height:72px;font-size:19px}}
 .menu-btn,.fab{display:none}
@@ -354,7 +356,11 @@ footer{padding-bottom:84px!important}
 <div class="wrap">
 <div class="sec-head"><h2>Clientes</h2><p>Empresas que já confiaram projetos, laudos e acompanhamento técnico à PAXMAQ.</p></div>
 <ul class="clients">
-<li>Rede Máquinas</li><li>Amazon Logística</li><li>RX Engenharia</li><li>Vonix</li><li>Z4 Elevadores</li>
+<li style="background:#15181a"><img src="img/clientes/rede-maquinas.png" alt="Rede Máquinas" loading="lazy"></li>
+<li class="txt">Amazon Logística</li>
+<li style="background:#ffffff"><img src="img/clientes/rx-engenharia.png" alt="RX Engenharia e Tecnologia" loading="lazy"></li>
+<li style="background:#0a2a4b"><img src="img/clientes/vonix.png" alt="Vonix" loading="lazy"></li>
+<li style="background:#a0c9dc"><img src="img/clientes/z4.png" alt="Z4 Tecnologia" loading="lazy"></li>
 </ul>
 </div>
 </section>
