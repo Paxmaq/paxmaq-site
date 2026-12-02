@@ -163,6 +163,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:900px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.svc article:not(:nth-child(3n+1)){padding-left:0;border-left:0}.svc article:nth-child(even){padding-left:22px;border-left:1px solid var(--line)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.route{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:24px}.route:before{display:none}}
 @media(max-width:720px){.hero .head,.sec-head,.exp,.contact,.dlg .body{grid-template-columns:minmax(0,1fr)}.plate{grid-template-columns:1fr 1fr}.plate figure:first-child{grid-column:span 2;grid-row:auto}.plate figure:first-child img{aspect-ratio:4/3}.nav nav{display:none}}
 @media(max-width:600px){.svc,.grid{grid-template-columns:minmax(0,1fr)}.svc article:nth-child(even){padding-left:0;border-left:0}.route{grid-template-columns:minmax(0,1fr)}.brand span{display:none}.dlg h3{font-size:26px}}
+.clients{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.clients li{display:grid;place-items:center;text-align:center;min-height:96px;padding:14px;border:1.5px solid var(--line);border-top:4px solid var(--navy);background:var(--bg);font:700 22px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;color:var(--pri);letter-spacing:.01em}
+@media(max-width:900px){.clients{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.clients{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.clients li{min-height:72px;font-size:19px}}
 .menu-btn,.fab{display:none}
 @media(max-width:720px){
 .nav{flex-wrap:nowrap;gap:10px;padding:8px 16px;position:relative}
@@ -219,7 +223,7 @@ footer{padding-bottom:84px!important}
 <div><b>Engenharia e Projetos</b><br><span>Do projeto à montagem</span></div>
 </a>
 <nav aria-label="Seções" id="menu">
-<a href="#servicos">Serviços</a><a href="#projetos">Projetos</a><a href="#metodo">Como trabalho</a><a href="#experiencia">Experiência</a><a href="#contato">Contato</a>
+<a href="#servicos">Serviços</a><a href="#projetos">Projetos</a><a href="#metodo">Como trabalho</a><a href="#experiencia">Experiência</a><a href="#clientes">Clientes</a><a href="#contato">Contato</a>
 </nav>
 <a class="btn y nav-wa" href="https://wa.me/5585991145373">WhatsApp</a>
 <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
@@ -343,6 +347,15 @@ footer{padding-bottom:84px!important}
 </ol>
 <div class="tools"><span>SolidWorks</span><span>Autodesk Inventor</span><span>SolidWorks Simulation e Ansys</span><span>AutoCAD</span><span>Power BI</span><span>PMBOK</span></div>
 </div>
+</div>
+</section>
+
+<section class="band" id="clientes">
+<div class="wrap">
+<div class="sec-head"><h2>Clientes</h2><p>Empresas que já confiaram projetos, laudos e acompanhamento técnico à PAXMAQ.</p></div>
+<ul class="clients">
+<li>Rede Máquinas</li><li>Amazon Logística</li><li>RX Engenharia</li><li>Vonix</li><li>Z4 Elevadores</li>
+</ul>
 </div>
 </section>
 
